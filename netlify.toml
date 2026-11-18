@@ -1,0 +1,11 @@
+# Eisenhower Matrix — pengaturan Netlify.
+# Situs ini file statis: tidak ada build command. File aplikasi (index.html, js/, dll.) berada di folder yang sama dengan file ini.
+[build]
+  publish = "."
+
+# Jangan sajikan file konfigurasi sebagai bagian dari situs
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404"
+  status = 404
+  force = true
