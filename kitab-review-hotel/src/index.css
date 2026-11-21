@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Palet: hijau soft (sage/moss), cream soft, satu coklat soft. Nilai = kanal RGB untuk Tailwind. */
+:root {
+  --bg: 246 242 232;        /* cream */
+  --surface: 255 253 248;
+  --surface2: 237 231 216;
+  --line: 226 218 200;
+  --ink: 31 52 38;          /* hijau tua untuk teks */
+  --muted: 105 124 104;
+  --primary: 63 95 71;      /* moss */
+  --primary-ink: 248 245 236;
+  --sage: 168 195 160;
+  --soft: 221 231 212;
+  --brown: 164 126 95;      /* coklat soft */
+  --hero-from: #cfdcc6;
+  --hero-to: #f6f2e8;
+  color-scheme: light;
+}
+
+/* Tema gelap: dominan hijau, putih-cream seperlunya. */
+.dark {
+  --bg: 26 44 33;
+  --surface: 35 58 43;
+  --surface2: 45 73 54;
+  --line: 61 90 69;
+  --ink: 242 237 222;
+  --muted: 178 196 172;
+  --primary: 168 195 160;
+  --primary-ink: 24 40 30;
+  --sage: 134 164 126;
+  --soft: 45 73 54;
+  --brown: 201 160 126;
+  --hero-from: #3f6249;
+  --hero-to: #1a2c21;
+  color-scheme: dark;
+}
+
+html { -webkit-tap-highlight-color: transparent; font-size: 16px; }
+html[data-font='sm'] { font-size: 14.5px; }
+html[data-font='lg'] { font-size: 17.5px; }
+html[data-font='xl'] { font-size: 19px; }
+
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+  overscroll-behavior-y: none;
+}
+
+.bg-hero { background: linear-gradient(180deg, var(--hero-from), var(--hero-to)); }
+/* Gradien hijau seperti splash screen contoh — dipakai di login & elemen unggulan (sama di kedua tema). */
+.bg-moss-gradient { background: linear-gradient(170deg, #6a8f70 0%, #436a4d 42%, #2f4d38 72%, #223a2a 100%); }
+.bg-moss-soft { background: linear-gradient(135deg, #557a5e, #2f4d38); }
+
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+.pt-safe { padding-top: env(safe-area-inset-top); }
+
+@layer components {
+  .card { @apply bg-surface rounded-3xl shadow-card border border-line/60; }
+  .chip {
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-medium text-ink transition-colors;
+  }
+  .chip-on { @apply border-transparent bg-primary text-primary-ink; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-primary { @apply btn bg-primary text-primary-ink shadow-sm hover:opacity-95; }
+  .btn-ghost { @apply btn border border-line bg-surface text-ink hover:bg-surface2; }
+  .btn-brown { @apply btn bg-brown text-white hover:opacity-95; }
+  .input {
+    @apply w-full rounded-2xl border border-line bg-surface px-4 py-3 text-[0.95rem] text-ink placeholder:text-muted/80 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20;
+  }
+  .label { @apply mb-1.5 block text-sm font-semibold; }
+  .h-section { @apply text-[1.05rem] font-bold tracking-tight; }
+  .link { @apply text-sm font-semibold text-primary; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+.skeleton { @apply relative overflow-hidden rounded-2xl bg-surface2; }
+.skeleton::after {
+  content: '';
+  @apply absolute inset-0 -translate-x-full animate-shimmer;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent);
+}
+.dark .skeleton::after { background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.06), transparent); }
+
+/* Leaflet */
+.leaflet-container { font-family: inherit; background: rgb(var(--surface2)); }
+.dark .leaflet-tile-pane { filter: brightness(.78) saturate(.7) hue-rotate(-8deg); }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: rgb(var(--surface)); color: rgb(var(--ink)); border-radius: 18px; }
+.leaflet-popup-content { margin: 12px 14px; }
+.krh-pin { background: transparent; border: none; }
+.marker-cluster-small, .marker-cluster-medium, .marker-cluster-large { background: rgb(168 195 160 / .55) !important; }
+.marker-cluster-small div, .marker-cluster-medium div, .marker-cluster-large div {
+  background: #3f5f47 !important; color: #f6f2e8 !important; font-weight: 700; font-family: inherit;
+}
+.leaflet-control-zoom a { background: rgb(var(--surface)) !important; color: rgb(var(--ink)) !important; border-color: rgb(var(--line)) !important; }
+.leaflet-control-attribution { font-size: 10px; background: rgb(var(--surface) / .8) !important; color: rgb(var(--muted)) !important; }
+.leaflet-control-attribution a { color: rgb(var(--primary)) !important; }
+
+/* Recharts */
+.recharts-text { fill: rgb(var(--muted)); font-size: 11px; }
+.recharts-cartesian-grid line { stroke: rgb(var(--line)); }
