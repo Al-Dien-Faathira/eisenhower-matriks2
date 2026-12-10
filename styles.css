@@ -238,10 +238,10 @@ a.btn { text-decoration: none; }
 .tmeta .late { color: var(--q1); font-weight: 600; }
 .qdot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
 .qdot.q1 { background: var(--q1); } .qdot.q2 { background: var(--q2); } .qdot.q3 { background: var(--q3); } .qdot.q4 { background: var(--q4); }
-.chk { position: relative; width: 24px; height: 24px; flex: none; border-radius: 8px; border: 2px solid var(--line-2); display: grid; place-items: center; transition: background-color .25s var(--ease), border-color .25s, transform .35s var(--spring); }
+.chk { position: relative; width: 24px; height: 24px; padding: 0; flex: none; border-radius: 8px; border: 2px solid var(--line-2); display: grid; place-items: center; transition: background-color .25s var(--ease), border-color .25s, transform .35s var(--spring); }
 .chk:hover { border-color: var(--ink-2); }
 .chk:active { transform: scale(.85); }
-.chk svg { width: 15px; height: 15px; stroke: var(--accent-ink); stroke-width: 3; stroke-dasharray: 22; stroke-dashoffset: 22; transition: stroke-dashoffset .4s var(--ease) .05s; }
+.chk svg { width: 15px; height: 15px; margin: -.4px 0 0; stroke: var(--accent-ink); stroke-width: 3; stroke-dasharray: 22; stroke-dashoffset: 22; transition: stroke-dashoffset .4s var(--ease) .05s; }
 .trow.is-done .chk { background: var(--accent); border-color: var(--accent); }
 .trow.is-done .chk svg { stroke-dashoffset: 0; }
 .chk.q1 { border-color: color-mix(in srgb, var(--q1) 60%, var(--line-2)); } .chk.q2 { border-color: color-mix(in srgb, var(--q2) 60%, var(--line-2)); }
